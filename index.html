@@ -10,14 +10,14 @@
 *{box-sizing:border-box;margin:0}
 html{background:#7d0a1f}
 /* Fondo: patrón de dibujos de los juegos que avanza sin parar, detrás de los pósters */
-.fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#c9213a 0,#a5142d 45%,#7c0e24 100%)}
+.fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#b8182c 0,#9a1025 45%,#770a1c 100%)}
 .capa{position:absolute;inset:calc(-1*var(--t));background-size:var(--t) var(--t);will-change:transform}
-.capa{--t:368px;opacity:.72}
-@media(max-width:600px){.capa{--t:312px}}
-.luz{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,80,.38),rgba(255,120,70,0));left:-30vmax;top:-35vmax;will-change:transform}
-.luz+.luz{left:auto;right:-35vmax;top:auto;bottom:-40vmax;background:radial-gradient(closest-side,rgba(255,70,120,.32),rgba(255,60,110,0))}
+.capa{--t:240px;opacity:.8}
+@media(max-width:600px){.capa{--t:208px}}
+.luz{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(238,40,52,.42),rgba(238,40,52,0));left:-30vmax;top:-35vmax;will-change:transform}
+.luz+.luz{left:auto;right:-35vmax;top:auto;bottom:-40vmax;background:radial-gradient(closest-side,rgba(220,24,44,.38),rgba(220,24,44,0))}
 @media(prefers-reduced-motion:no-preference){
- .capa{animation:pasa 30s linear infinite}
+ .capa{animation:pasa 22s linear infinite}
  .luz{animation:ronda 19s ease-in-out infinite alternate}
  .luz+.luz{animation-duration:25s;animation-direction:alternate-reverse}
  li{animation:flota var(--s,6s) ease-in-out var(--r,0s) infinite alternate}
@@ -100,8 +100,8 @@ muro.addEventListener("pointermove",e=>{const a=e.target.closest(".juego");if(!a
  oveja:'<circle cy="6" r="34"/><circle cx="-26" cy="-16" r="20"/><circle cx="26" cy="-16" r="20"/><circle cy="-30" r="22"/><path d="M-36 0Q-74-6-62 18-48 26-32 14ZM36 0Q74-6 62 18 48 26 32 14ZM-44 70Q-44 20 0 20T44 70Z"/>',
  gato:'<path d="M-40 60V4L-42-52-14-32H14L42-52 40 4V60Z" stroke="C" stroke-width="8" stroke-linejoin="round"/>',
  chin:'<circle cx="-34" cy="-24" r="26"/><circle cx="34" cy="-24" r="26"/><path d="M-38 60V10Q-38-28 0-28T38 10V60Z"/>'};
- // Patrón: un dibujo por juego (caja de 64×64 centrada en 0). L claro, M medio, D oscuro, G dorado, C crema
- const tinta={L:"#f58a94",M:"#e2526a",D:"#4d0615",G:"#f4b655",C:"#ffe3c4"},ojos='<g fill="D"><circle cx="-8.500" cy="0" r="3.200"/><circle cx="8.500" cy="0" r="3.200"/></g><g fill="C"><circle cx="-7.500" cy="-1.200" r="1.100"/><circle cx="9.500" cy="-1.200" r="1.100"/></g>';
+ // Patrón: un dibujo por juego (caja de 64×64 centrada en 0). solo rojos: C el más claro, L, G, M y D el más oscuro
+ const tinta={L:"#ea4450",M:"#d32a3c",D:"#5c0615",G:"#e03a48",C:"#fb6a6e"},ojos='<g fill="D"><circle cx="-8.500" cy="0" r="3.200"/><circle cx="8.500" cy="0" r="3.200"/></g><g fill="C"><circle cx="-7.500" cy="-1.200" r="1.100"/><circle cx="9.500" cy="-1.200" r="1.100"/></g>';
  const dibujos=[
  // Pudú
  '<g stroke="G" stroke-width="4.500" stroke-linecap="round"><path d="M-7-17L-10-28M7-17L10-28"/></g><g fill="M"><path d="M-14-10C-24-22-34-18-31-8-29 0-20 2-14-1ZM14-10C24-22 34-18 31-8 29 0 20 2 14-1Z"/><path d="M0-21C14-21 20-11 18 1 16 14 10 25 0 25S-16 14-18 1C-20-11-14-21 0-21Z"/></g><path d="M-16-9C-22-15-28-14-27-8-25-3-20-2-16-4ZM16-9C22-15 28-14 27-8 25-3 20-2 16-4Z" fill="L"/><path d="M0 5C8 5 11 11 9 17 7 22 4 24 0 24S-7 22-9 17C-11 11-8 5 0 5Z" fill="C"/><path d="M-5 10H5L0 16Z" fill="D" stroke="D" stroke-width="2" stroke-linejoin="round"/><path d="M0 16v3" stroke="D" stroke-width="1.600"/><g fill="C"><circle cx="-5" cy="-14" r="1.500"/><circle cx="5" cy="-14" r="1.500"/><circle cy="-10" r="1.500"/></g>'+ojos,
