@@ -20,11 +20,9 @@ html{background:#7d0a1f}
  .capa{animation:pasa 22s linear infinite}
  .luz{animation:ronda 19s ease-in-out infinite alternate}
  .luz+.luz{animation-duration:25s;animation-direction:alternate-reverse}
- li{animation:flota var(--s,6s) ease-in-out var(--r,0s) infinite alternate}
 }
 @keyframes pasa{to{transform:translate(var(--t),var(--t))}}
 @keyframes ronda{to{transform:translate(38vmax,26vmax)}}
-@keyframes flota{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
 body{min-height:100vh;overflow-x:hidden;font-family:system-ui,sans-serif}
 
 /* Logo: mismas letras que la cortina de Yoni Studio */
@@ -32,7 +30,7 @@ header{width:min(100% - var(--lado),1280px);margin:auto;padding:clamp(16px,2vw,2
 .logo{width:clamp(136px,17vw,212px);line-height:0}
 .logo svg{display:block;width:100%;height:auto}
 
-/* Pósters flotando sobre el fondo */
+/* Pósters quietos sobre el fondo */
 main{container-type:inline-size;width:min(100% - var(--lado),1280px);margin:auto}
 /* Cuadrícula: los grandes ocupan 2×2. 3 grandes + 8 normales = 20 casillas, calzan en 5, 4 y 2 columnas */
 ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-flow:dense;grid-auto-rows:calc((100cqw - (var(--n) - 1)*var(--g))/var(--n)*1.5);gap:var(--g)}
@@ -91,7 +89,7 @@ const POR_DEFECTO="https://itch.io/";
 /* ==================================== */
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const muro=$("muro");
-muro.innerHTML=juegos.map((j,i)=>`<li${j.grande?' class="grande"':""} style="--s:${3.4+i*7%5*.45}s;--r:-${i*13%7*.9}s"><a class="juego" href="${esc(j.enlace||POR_DEFECTO)}" target="_blank" rel="noopener" aria-label="${esc(j.nombre)} en itch.io"><img class="base" src="${esc(j.poster)}" alt=""><img class="foco" src="${esc(j.poster)}" alt=""></a></li>`).join("");
+muro.innerHTML=juegos.map(j=>`<li${j.grande?' class="grande"':""}><a class="juego" href="${esc(j.enlace||POR_DEFECTO)}" target="_blank" rel="noopener" aria-label="${esc(j.nombre)} en itch.io"><img class="base" src="${esc(j.poster)}" alt=""><img class="foco" src="${esc(j.poster)}" alt=""></a></li>`).join("");
 muro.addEventListener("pointermove",e=>{const a=e.target.closest(".juego");if(!a)return;const r=a.getBoundingClientRect();a.style.setProperty("--x",(e.clientX-r.left)/r.width*100+"%");a.style.setProperty("--y",(e.clientY-r.top)/r.height*100+"%")});
 
 // Dibujos del fondo y del público
